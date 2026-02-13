@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For My One & Only 💖</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', cursive;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+.page {
+    position: absolute;
+    inset: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+             env(safe-area-inset-bottom) env(safe-area-inset-left);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+.page.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 2.6em;
+}
+
+p {
+    font-size: 1.15em;
+    color: #444;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+/* HEART BUTTON */
+.heart-btn {
+    width: 80px;
+    height: 80px;
+    background: #ff4d6d;
+    position: relative;
+    transform: rotate(-45deg);
+    margin-top: 30px;
+    cursor: pointer;
+    animation: beat 1.1s infinite ease-in-out;
+}
+
+.heart-btn::before,
+.heart-btn::after {
+    content: "";
+    width: 80px;
+    height: 80px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart-btn::before { top: -40px; left: 0; }
+.heart-btn::after { left: 40px; top: 0; }
+
+.heart-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 1.2em;
+    transform: rotate(45deg);
+}
+
+@keyframes beat {
+    0%,100% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.18); }
+}
+
+/* FLOATING LOVE */
+.floating {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* GAME */
+.game-area {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.score {
+    position: absolute;
+    top: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+.game-heart {
+    position: absolute;
+    font-size: 30px;
+    animation: fall 4s linear forwards;
+    cursor: pointer;
+}
+
+@keyframes fall {
+    from { top: -40px; }
+    to { top: 110vh; }
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #ff4d6d;
+}
+
+/* FINAL / IMAGE */
+.photo {
+    width: 280px;
+    border-radius: 28px;
+    margin: 20px 0;
+}
+
+/* CONFETTI */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confettiFall 4s linear infinite;
+}
+
+@keyframes confettiFall {
+    from { transform: translateY(-10vh) rotate(0deg); }
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* MUSIC PICKER */
+#musicPicker {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<input type="file" id="musicPicker" accept="audio/*">
+<audio id="bgMusic" loop></audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+    <h1>Hey My Love 💖</h1>
+    <p>This is a little journey made just for you.</p>
+    <div class="heart-btn" onclick="nextPage()"></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <h1>My Zinnira 🤍</h1>
+    <p>You are my peace, my comfort, and my safest place.</p>
+    <div class="heart-btn" onclick="nextPage()"></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+    <h1>Why I Want You To Be Mine 💕</h1>
+    <p>
+         I want you to be mine because you make the simplest moments feel special.<br><br>
+        Because your smile calms my heart in ways nothing else ever could.<br><br>
+        You listen, you care, you love so gently — and somehow you make me want to be better just by being you.<br><br>
+        With you, love feels easy, safe, and real.<br><br>
+        And even with all these reasons…<br>
+        they still can’t be counted.<br>
+        There are simply too many reasons why I love you, dear 
+    </p>
+    <div class="heart-btn" onclick="nextPage()"></div>
+</div>
+
+<!-- DO YOU LOVE ME PAGE -->
+<div class="page" id="lovePage">
+    <h1>Do You Love Me? 💖</h1>
+    <p>My heart is waiting for your answer…</p>
+
+    <div style="display:flex; gap:40px;">
+        <div class="heart-btn" onclick="nextPage()">
+            <div class="heart-label">YES</div>
+        </div>
+        <div class="heart-btn" onclick="goToPage(0)">
+            <div class="heart-label">NO</div>
+        </div>
+    </div>
+</div>
+
+<!-- UNBREAKABLE LOVE PAGE -->
+<div class="page">
+    <h1>My Love 🤍</h1>
+    <p>
+        Our love is strong and unbreakable.<br><br>
+        No matter what happens, we will make it through together.<br><br>
+        You are my everything in this world 💖
+    </p>
+
+    <img src="WhatsApp Image 2026-02-11 at 12.44.44 AM.jpeg" class="photo" style="width:200px; border-radius:28px; margin:20px 0;">
+
+
+    <div class="heart-btn" onclick="nextPage()"></div>
+</div>
+
+<!-- MINI GAME -->
+<div class="page">
+    <h1>Mini Love Game 🎮</h1>
+    <p>Catch 20 hearts 💕</p>
+    <div class="heart-btn" onclick="startGame()"></div>
+</div>
+
+<!-- GAME PAGE -->
+<div class="page">
+    <div class="score">❤️ <span id="score">0</span></div>
+    <div class="game-area" id="game"></div>
+    <div class="message" id="message"></div>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page">
+    <h1>I Love You More 💖</h1>
+    <img src="b1bc549c-71bc-4d09-9715-fc786c5aa405.jpg" class="photo" style="box-shadow:none;">
+    <p>I love you more, my love 🤍</p>
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+let currentPage = 0;
+let score = 0;
+let gameInterval;
+
+function nextPage() {
+    pages[currentPage].classList.remove('active');
+    currentPage++;
+    pages[currentPage].classList.add('active');
+
+    if (pages[currentPage].id === "lovePage") spawnFloatingLove();
+}
+
+function goToPage(index) {
+    pages[currentPage].classList.remove('active');
+    currentPage = index;
+    pages[currentPage].classList.add('active');
+}
+
+function spawnFloatingLove() {
+    for (let i = 0; i < 25; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating';
+        el.innerText = Math.random() > 0.5 ? '❤️' : 'love';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = Math.random() * 4 + 6 + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 9000);
+    }
+}
+
+/* MUSIC LOGIC */
+const musicPicker = document.getElementById('musicPicker');
+const bgMusic = document.getElementById('bgMusic');
+
+musicPicker.addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+        bgMusic.src = URL.createObjectURL(file);
+        bgMusic.play().catch(() => {
+            document.body.addEventListener('click', () => bgMusic.play(), { once: true });
+        });
+    }
+});
+
+/* GAME LOGIC */
+function startGame() {
+    nextPage();
+    score = 0;
+    document.getElementById('score').innerText = score;
+    document.getElementById('message').innerText = "";
+    gameInterval = setInterval(dropHeart, 700);
+}
+
+function dropHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'game-heart';
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * 90 + 'vw';
+
+    heart.onclick = () => {
+        score++;
+        document.getElementById('score').innerText = score;
+        heart.remove();
+
+        if (score === 10) {
+            document.getElementById('message').innerText = "Only that much? 😏";
+        }
+
+        if (score === 20) {
+            clearInterval(gameInterval);
+            showFinal();
+        }
+    };
+
+    document.getElementById('game').appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+
+function showFinal() {
+    pages[currentPage].classList.remove('active');
+    currentPage++;
+    pages[currentPage].classList.add('active');
+    launchConfetti();
+}
+
+function launchConfetti() {
+    for (let i = 0; i < 60; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = ['#ff4d6d','#ffd166','#ff9a9e','#c77dff'][Math.floor(Math.random()*4)];
+        c.style.animationDuration = Math.random() * 2 + 3 + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
